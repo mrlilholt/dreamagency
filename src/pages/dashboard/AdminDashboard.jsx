@@ -44,7 +44,6 @@ import {
     Copy,
 } from "lucide-react";
 import AdminShell from "../../components/AdminShell";
-import AdminArcadeSettings from "../../components/AdminArcadeSettings";
 import { CLASS_CODES } from "../../lib/gameConfig";
 import { THEME_OPTIONS } from "../../lib/themeConfig";
 import { useTheme } from "../../context/ThemeContext";
@@ -1635,7 +1634,7 @@ const [missions, setMissions] = useState([]);
                 </button>
 
                 {/* TABS */}
-                <div className="flex flex-wrap bg-white p-1 rounded-lg border border-slate-200 shadow-sm">
+                <div className="flex bg-white p-1 rounded-lg border border-slate-200 shadow-sm">
                     <button 
                         onClick={() => setActiveTab("approvals")}
                         className={`px-4 py-2 rounded-md text-sm font-bold flex items-center gap-2 transition ${
@@ -1656,12 +1655,9 @@ const [missions, setMissions] = useState([]);
                     >
                         <ShoppingBag size={16}/> Market
                     </button>
-                    <button type="button" onClick={() => setActiveTab("arcade")} className={`px-4 py-2 rounded-md text-sm font-bold ${activeTab === "arcade" ? "bg-violet-100 text-violet-700" : "text-slate-500"}`}>Arcade</button>
                 </div>
             </div>
         </div>
-
-        {activeTab === "arcade" && <AdminArcadeSettings />}
 
         {/* ==================== TAB 1: APPROVALS ==================== */}
         {activeTab === "approvals" && (

@@ -6,7 +6,7 @@ service cloud.firestore {
     }
 
     function isAdmin() {
-      return isSignedIn() && exists(/databases/$(database)/documents/users/$(request.auth.uid)) && [
+      return isSignedIn() && [
         "admin",
         "teacher",
         "super_admin",
@@ -65,26 +65,9 @@ service cloud.firestore {
         allow read, write, delete: if isSelfOrAdmin(userId);
       }
 
-      // Automated Arcade state and immutable per-item reward receipts.
-      match /arcade/{stateId} {
-        allow read, create, update: if isSelfOrAdmin(userId);
-        allow delete: if isAdmin();
-      }
-      match /arcade_claims/{claimId} {
-        allow read: if isSelfOrAdmin(userId);
-        allow create: if isSelfOrAdmin(userId);
-        allow update, delete: if isAdmin();
-      }
-
       match /work_logs/{promptId} {
         allow read, write, delete: if isSelfOrAdmin(userId);
       }
-    }
-
-    // Separate collection: the legacy system wildcard remains permissive.
-    match /arcade_settings/{settingsId} {
-      allow read: if isSignedIn();
-      allow write: if isAdmin();
     }
 
     // 2. ACTIVE JOBS: Allow students to create/update their contracts
