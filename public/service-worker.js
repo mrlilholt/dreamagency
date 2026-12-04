@@ -1,4 +1,4 @@
-const CACHE_NAME = "xplabs-app-v1";
+const CACHE_NAME = "xplabs-app-v2-arcade";
 const CORE_ASSETS = [
   "/",
   "/index.html",
@@ -35,7 +35,13 @@ self.addEventListener("fetch", (event) => {
 
   if (request.mode === "navigate") {
     event.respondWith(
-      caches.match("/index.html").then((cached) => cached || fetch(request))
+      fetch(request).then((response) => {
+        if (response.ok) {
+          const copy = response.clone();
+          event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.put("/index.html", copy)));
+        }
+        return response;
+      }).catch(() => caches.match("/index.html"))
     );
     return;
   }

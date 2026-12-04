@@ -11,7 +11,8 @@
     "missions:generate": "node scripts/generateDailyMissions.mjs",
     "missions:feedback": "node scripts/recordMissionFeedback.mjs",
     "missions:publish": "node scripts/publishMissionSuggestions.mjs",
-    "missions:sync-feedback": "node scripts/syncMissionFeedback.mjs"
+    "missions:sync-feedback": "node scripts/syncMissionFeedback.mjs",
+    "test:arcade": "node --import ./scripts/arcade-tests/register.mjs --test src/lib/arcadePolicy.test.js src/lib/arcadeService.test.js"
   },
   "dependencies": {
     "canvas-confetti": "^1.9.4",

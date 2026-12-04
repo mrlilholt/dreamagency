@@ -9,6 +9,20 @@ All notable changes to this project should be documented in this file.
 - Keep entries short and operational: what changed, where, and why.
 - For larger features, include key file paths.
 
+## [2026-12-04]
+
+### Added
+- Added an ongoing, automatic Arcade board with per-user Firestore tickets, active-round snapshots, repeatable prompt/audience/constraint combinations, immediate XP/cash rewards, milestone tickets, duplicate-response checks, and transactional reward receipts. Qualifying class submissions earn access without approval when students visit the dashboard (`src/components/EndlessArcade.jsx`, `src/lib/arcadePolicy.js`, `src/lib/arcadeService.js`, `src/hooks/useArcadePolicy.js`, `firestore.rules`).
+- Added HQ Dashboard → Arcade controls for shared prompts, criteria, eligible sources, ticket costs/earnings, bonuses, rewards, and pause/resume. Active challenges preserve their original terms and every completion funds another play (`src/components/AdminArcadeSettings.jsx`, `src/pages/dashboard/AdminDashboard.jsx`).
+- Added `test:arcade` policy and transaction tests, including repeat payments, evidence checks, settings changes, pause/resume, and 30-round continuation (`src/lib/arcadePolicy.test.js`, `src/lib/arcadeService.test.js`, `scripts/arcade-tests/`).
+
+### Changed
+- Versioned the PWA cache for the Arcade release and made document navigation prefer the network while retaining an offline fallback (`public/service-worker.js`).
+
+### Added
+- Added a six-activity Challenge Arcade near the top of the student dashboard: Destiny Wheel, Mystery Cases, Dice Quest, Reward Hunt, Agency Heist, and Challenge Ladder. Activities launch existing class work with its normal rewards and approval requirements; no extra payouts are issued. Heist/ladder runs save per student in browser storage and track actual completions (`src/components/ChallengeArcade.jsx`, `src/lib/challengeArcade.js`, `src/pages/dashboard/StudentDashboard.jsx`).
+- Added an always-visible Arcade shortcut, including on mobile, linking to `/dashboard#challenge-arcade` (`src/components/Navbar.jsx`, `AGENTS.md`).
+
 ## [Unreleased]
 
 ### Added
@@ -47,6 +61,11 @@ All notable changes to this project should be documented in this file.
 
 ### Added
 - Added hard delete support for admin-managed eggs in the Egg Engine UI, including automatic anchor lock release (`src/pages/admin/AdminEggs.jsx`).
+
+## 2026-10-29
+
+### Documentation
+- Added a source review, verified build/lint baseline, component interaction map, Firebase read-usage analysis, and staged plan for closed contracts with portfolio access, durable feedback/bonuses, unified reports, and local Codex content generation (`docs/code-review-2026-10-29.md`). No runtime code, rules, or production data changed.
 
 ## 2026-02-26
 

@@ -111,6 +111,9 @@ Admin (private + admin role required):
 - `admin_student_metrics/{metricId}`
 - `side_hustles/{sideHustleId}`
 - `side_hustle_jobs/{uid}_{sideHustleId}`
+- `arcade_settings/global` (admin-managed policy, shared across classes)
+- `users/{uid}/arcade/state` (tickets, round, completed, active challenge snapshot, play_cost)
+- `users/{uid}/arcade_claims/{claimId}` (immutable source/round/response receipts)
 
 `daily_missions/{missionId}` currently supports optional `format_type` values:
 - `mission` (default when missing)
@@ -162,6 +165,20 @@ Important enums in active logic:
 - `src/pages/dashboard/StudentDashboard.jsx`
 - `src/lib/eventUtils.js`
 - `src/lib/dailyMissions.js`
+
+### Challenge Arcade (student dashboard)
+
+- Endless board UI: `src/components/EndlessArcade.jsx`; teacher controls: `src/components/AdminArcadeSettings.jsx` (HQ dashboard Arcade tab).
+- Policy normalization, repeatable prompt generation, submission criteria, and source eligibility: `src/lib/arcadePolicy.js`; transactional ticket/reward operations: `src/lib/arcadeService.js`; live policy listener: `src/hooks/useArcadePolicy.js`.
+- `arcade_settings/global` is admin-write; wallet and receipts are self-or-admin. Like legacy user rewards, this uses client-side Firestore transactions, not trusted server grading. Minimum words/link format are submission checks, not quality/accessibility grading.
+- Each round spends tickets, snapshots its criteria/rewards, and pays automatic XP/cash + enough tickets for the next play. There is no final round. Cost increases top up the difference for idle wallets. Milestone bonuses repeat indefinitely.
+- Sources: stage work link, claimed mission, side-hustle work link plus configured words, work-log notes plus optional link. Dashboard automatically reconciles existing and new qualifying submissions; immutable hashed receipts prevent duplicate normal-app awards. Regular assignment payouts/grades keep their existing review flow.
+- Run `npm run test:arcade` for policy and transactional service tests; service tests use an in-memory Firestore adapter (not a security-rules emulator).
+
+- Six assignment launchers and browser-saved heist/ladder runs: `src/components/ChallengeArcade.jsx`
+- Existing work/reward normalization and completion tracking: `src/lib/challengeArcade.js`
+- Placement: `src/pages/dashboard/StudentDashboard.jsx`; persistent shortcut: `src/components/Navbar.jsx` (`/dashboard#challenge-arcade`).
+- Uses already class-filtered contracts/side hustles; excludes future side hustles, completed assignments, and pending reviews from picks. These assignment launchers do not pay additional rewards. Run progress compares contract completion or side hustle `completed_count` against a saved baseline; saved runs are per-user browser-local, not synced across devices. Heist/ladder finales are celebratory and grant no additional rewards.
 
 ### Daily mission / incoming email launcher
 

@@ -39,6 +39,8 @@ import {
 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import Navbar from "../../components/Navbar";
+import ChallengeArcade from "../../components/ChallengeArcade";
+import { buildArcadeChallenges } from "../../lib/challengeArcade";
 import EggAnchor from "../../components/EggAnchor";
 import { THEME_OPTIONS } from "../../lib/themeConfig";
 import { useTheme } from "../../context/ThemeContext";
@@ -989,6 +991,14 @@ export default function StudentDashboard() {
                 )}
             </div>
         </div>
+
+        <ChallengeArcade
+          key={user.uid}
+          userId={user.uid}
+          labels={labels}
+          sources={{ jobs: activeJobs, hustles: sideHustleJobs, missions: stats.completed_missions, workLogs: workLogsByPromptId }}
+          challenges={buildArcadeChallenges(visibleContracts, visibleSideHustles, activeJobs, sideHustleJobs)}
+        />
 
         {/* --- STATS GRID --- */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">

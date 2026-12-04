@@ -4,7 +4,7 @@ import { useTheme } from "../context/ThemeContext";
 import { db } from "../lib/firebase"; // Added db
 import { doc, onSnapshot } from "firebase/firestore"; // Added firestore functions
 import { Link, useLocation } from "react-router-dom";
-import { Layout, ShoppingBag, LogOut, User } from "lucide-react";
+import { Layout, ShoppingBag, LogOut, User, Gamepad2 } from "lucide-react";
 
 export default function Navbar() {
   const { user, logout } = useAuth();
@@ -71,6 +71,9 @@ export default function Navbar() {
           {/* RIGHT: USER PROFILE */}
           <div className="flex items-center gap-3">
             
+            <Link to="/dashboard#challenge-arcade" onClick={() => document.getElementById('challenge-arcade')?.scrollIntoView({ behavior: 'smooth' })} className="flex items-center gap-1.5 rounded-lg bg-indigo-100 px-2.5 py-1.5 text-sm font-bold text-indigo-700" title="Challenge Arcade">
+                <Gamepad2 size={18} /><span className="hidden sm:inline">Arcade</span>
+            </Link>
             {/* STATS PILL (Now using 'stats' state) */}
             <div className="hidden sm:flex items-center gap-2.5 theme-card px-2.5 py-1 rounded-full border theme-border">
                 <div className="text-xs font-bold text-green-600 flex items-center gap-1">
